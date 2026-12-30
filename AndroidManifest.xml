@@ -1,0 +1,15 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="app.zyear" android:versionCode="16" android:versionName="5.1">
+<uses-sdk android:minSdkVersion="24" android:targetSdkVersion="34"/>
+<uses-permission android:name="android.permission.SET_WALLPAPER"/>
+<uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>
+<uses-permission android:name="android.permission.USE_EXACT_ALARM"/>
+<uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" android:maxSdkVersion="32"/>
+<application android:allowBackup="false" android:label="zyear" android:theme="@style/AppDark" android:icon="@drawable/icon">
+<activity android:name=".Main" android:screenOrientation="portrait" android:exported="true"><intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter></activity>
+<receiver android:name=".Refresh" android:exported="false"><intent-filter>
+<action android:name="android.intent.action.BOOT_COMPLETED"/><action android:name="android.intent.action.TIME_SET"/><action android:name="android.intent.action.TIMEZONE_CHANGED"/><action android:name="android.intent.action.MY_PACKAGE_REPLACED"/>
+</intent-filter></receiver>
+<service android:name=".LiveWall" android:label="zyear" android:permission="android.permission.BIND_WALLPAPER" android:exported="true">
+<intent-filter><action android:name="android.service.wallpaper.WallpaperService"/></intent-filter>
+<meta-data android:name="android.service.wallpaper" android:resource="@xml/wall"/></service>
+</application></manifest>
